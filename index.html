@@ -315,7 +315,6 @@ var REASONS=["غياب مرضي","غياب اضطراري","دورة تدريب�
 var STATUSES=[["new","جديد"],["notified","تم الإشعار"],["received","تم الاستلام"],["done","تم التنفيذ"],["notdone","لم ينفذ"]];
 var LS_KEY="ntzr-pro-lulu-v25-1448v2";
 var APP_VERSION="2.5";
-var CHANGELOG=[["2.5","إصلاح الطباعة المباشرة (Ctrl+P) بلا صفحات فارغة ولا قص للأعمدة، وإصلاح تداخل ترويسة PDF النصي، وترقية إخراج ورقة الطباعة A4 بإطار مزدوج وترويسة رسمية ثلاثية وبطاقات توقيع فاخرة، وإضافة بحث فوري في المعلمين، وتصحيح صياغة العدد والمعدود العربي."],["2.4","إصلاح عاجل لمحرك التصدير: استُبدلت النقرة البرمجية على رابط Blob المؤقت بورقة تصدير فيها رابط تنزيل حقيقي يضغطه المستخدم، ومشاركة ملف عبر Web Share عند دعمها، ومعاينة مستقلة (PDF داخل الصفحة ومحتوى التقرير لـDOCX/XLSX)، وتنبيه صريح عند العمل داخل إطار مضمّن مع طريقة الفتح في متصفح مستقل، ونسخة HTML مستقلة من المنصة في «المزيد»، ورسائل صادقة: لا نجاح لمجرد النقر، وأخطاء إنشاء الملفات تظهر بسببها دون ادعاء تنزيل."],["2.3","إصلاح واجهة الجوال من 320 إلى 430 بكسل بلا تداخل أو تمرير أفقي للصفحة، أزرار تصدير وطباعة بشبكة عمودين، طباعة مباشرة فعلية مع صفحة مستقلة وتنزيل PDF بديل ورسائل صادقة عند حظر المتصفح، وترويسة تقارير رسمية A4 بالإدارة التعليمية وتاريخ الإصدار الهجري والميلادي."],["2.2","أهلية صارمة في كل توزيع وتثبيت (فارغ الجدول غير المؤكد والمعفي والمستبعد إداريًا لا يُكلَّفون أبدًا)، رفض التثبيتات المخالفة وإعادة التحقق منها عند تعديل الجدول أو السياسة، حد تتالٍ صارم بلا تخفيف، تحسين مطابقة التغطية بتبادلات إنقاذ، إزالة أدوات التطوير من الواجهة."],["2.1","محرك إنشاء جدول الانتظار الذكي من الجدول العام (aSc PDF بالإحداثيات)، سياسة انتظار مرنة، لوحة عدالة، سلامة حفظ واعتماد وتقارير A4."],["2.0","توزيع يومي بأولوية منتظر ١/٢/٣، لوحة قيادة، استئذان جزئي وغياب طارئ، اعتماد مقفل بتوقيع لكل سجل، ١١ تقريرًا."]];
 function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function cellKey(t,d,p){return t+"|"+d+"|"+p}
@@ -3486,11 +3485,7 @@ function viewMore(){
   '<a class="btn btn-navy btn-sm" href="https://durrat-sijillat.com" target="_blank" rel="noreferrer">durrat-sijillat.com</a></div>'+
   '<div class="assign-row"><span class="grow"><b>النسخة المخصّصة</b><span class="dim" style="display:block">نسخة مخصّصة لابتدائية اللؤلؤ الأولى (تعليم جدة) — تعمل محليًا بالكامل على جهازك لحفظ خصوصية بيانات المدرسة.</span></span><span class="chip" style="background:var(--gold-soft)">ابتدائية اللؤلؤ الأولى</span></div>'+
   '<p class="dim">دُرّة السجلات — فخامة التوثيق الرقمي • <a href="https://durrat-sijillat.com" target="_blank" rel="noreferrer">durrat-sijillat.com</a> • الإصدار '+APP_VERSION+"</p>"+
-  '<h3 class="sub">سجل التحديثات</h3>'+
-  CHANGELOG.map(function(c){
-   return '<div class="assign-row"><span class="chip '+(c[0]===APP_VERSION?"rank1":"")+
-    '" style="background:var(--surface2)">'+c[0]+'</span><span class="grow" style="font-size:14px;line-height:1.8">'+
-    esc(c[1])+"</span></div>"}).join("")+"</section>"+
+  "</section>"+
   '<section class="card"><h2 class="sec">سجل التدقيق</h2>'+
   (S.audit.length?S.audit.slice(0,30).map(function(a){
     return '<div class="assign-row"><span class="grow"><b>'+esc(a.action)+"</b>"+
